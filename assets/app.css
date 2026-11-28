@@ -1,0 +1,73 @@
+:root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #07090e;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom obsidian scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d111a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #243049;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334466;
+    }
+
+    /* Sidebar drawer behavior across viewports */
+    #sidebar.sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 45;
+      width: 17rem;
+      background-color: #0d111a;
+      border-right: 1px solid #1e293b;
+      transform: translateX(-100%);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), width 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: auto;
+    }
+
+    #sidebar.sidebar.is-open,
+    #sidebar.sidebar.open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    @media (min-width: 1024px) {
+      #sidebar.sidebar {
+        position: sticky;
+        top: 4rem;
+        bottom: auto;
+        height: calc(100vh - 4rem);
+        z-index: 20;
+        width: 16.5rem;
+        transform: translateX(0);
+        border-radius: 1rem;
+        border: 1px solid #1e293b;
+      }
+
+      /* Keep the sidebar fully hidden until the burger opens it. */
+      #sidebar.sidebar:not(.is-open):not(.open) {
+        width: 0;
+        padding: 0;
+        overflow: hidden;
+        border-width: 0;
+        visibility: hidden;
+      }
+    }

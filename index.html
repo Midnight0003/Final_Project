@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Midnight Enterprises - CRM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+<script>
+    // Configure Tailwind with Midnight Enterprises obsidian palette and Inter/JetBrains Mono fonts
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            midnight: {
+              950: '#07090e',
+              900: '#0d111a',
+              850: '#131926',
+              800: '#192234',
+              700: '#243049',
+            },
+            accent: {
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/app.css" />
+</head>
+<body class="bg-[#07090e] text-slate-100 font-sans antialiased min-h-screen">
+  <header class="sticky top-0 z-40 bg-[#0d111a]/95 backdrop-blur-md border-b border-slate-800/90">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3 font-bold text-white tracking-tight">
+        <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center">ME</span>
+        <span>Midnight Enterprises <span class="text-indigo-300 text-xs ml-1">CRM</span></span>
+      </a>
+      <a href="access-portal.php" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-500 transition">Access Portal</a>
+    </div>
+  </header>
+  <main class="max-w-[1100px] mx-auto px-4 sm:px-6 py-12 sm:py-20">
+    <section class="bg-[#0d111a] border border-slate-800/90 rounded-2xl p-6 sm:p-10 space-y-10">
+      <div class="max-w-3xl space-y-5">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Enterprise Relationship &amp; Access Security</span>
+        <h1 class="text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight">Unified Client Operations &amp; Role-Guarded CRM</h1>
+        <p class="text-base sm:text-lg text-slate-400 leading-relaxed">A central workspace for Midnight Enterprises teams to manage client relationships, pipeline activity, and secure account access.</p>
+        <a href="access-portal.php" class="inline-flex px-5 py-3 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500 transition">Sign in to your workspace</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <article class="p-5 rounded-xl bg-[#131926] border border-slate-800/90"><h2 class="text-sm font-semibold text-indigo-300">Role-Based Access</h2><p class="text-sm text-slate-400 mt-2">Permissions are assigned by each authenticated account role.</p></article>
+        <article class="p-5 rounded-xl bg-[#131926] border border-slate-800/90"><h2 class="text-sm font-semibold text-indigo-300">Pipeline &amp; Teams</h2><p class="text-sm text-slate-400 mt-2">Keep contacts, leads, deals, activities, positions, and personnel organized.</p></article>
+        <article class="p-5 rounded-xl bg-[#131926] border border-slate-800/90"><h2 class="text-sm font-semibold text-indigo-300">Personal Profiles</h2><p class="text-sm text-slate-400 mt-2">Each team member can update their profile details and credentials.</p></article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
