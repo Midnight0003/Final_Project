@@ -58,6 +58,12 @@ There is no Node.js build step or npm dependency installation.
 
 For an existing database, back it up first and apply the applicable `migration_*.sql` scripts in order. A fresh install using `database.sql` does not need the migrations.
 
+## Test the API with Postman
+
+Import `postman/Final_Project.postman_collection.json` and `postman/Final_Project.local.postman_environment.json` into Postman. Select the **Final_Project Local** environment, set its `email` and `password` values to an existing account, and run the collection in order.
+
+The Login request stores the returned bearer and CSRF tokens in the environment. Postman should keep the `PHPSESSID` cookie from login; the Logout request uses the CSRF token and clears the saved tokens. The CRM requests are read-only; the Admin team overview requires an Admin account. The environment file contains blank credential and token values—do not save real credentials or tokens into the repository.
+
 ## Security notes
 
 - Keep `CRM_JWT_SECRET` and any non-local database credentials out of source control.

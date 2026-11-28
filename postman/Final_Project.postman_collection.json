@@ -1,0 +1,247 @@
+{
+  "info": {
+    "_postman_id": "e3da289e-2080-4211-9ae0-c8eff4ceda76",
+    "name": "Final_Project CRM API",
+    "description": "Smoke tests for the local CRM API. Login saves the bearer and CSRF tokens for the authenticated requests. CRM requests in this collection are read-only.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login succeeds', function () { pm.response.to.have.status(200); });",
+                  "const response = pm.response.json();",
+                  "pm.test('Login returns bearer and CSRF tokens', function () {",
+                  "  pm.expect(response.ok).to.eql(true);",
+                  "  pm.expect(response.data.token).to.be.a('string').and.not.empty;",
+                  "  pm.expect(response.data.csrfToken).to.be.a('string').and.not.empty;",
+                  "});",
+                  "if (response.ok && response.data) {",
+                  "  pm.environment.set('accessToken', response.data.token);",
+                  "  pm.environment.set('csrfToken', response.data.csrfToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"login\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseurl}}/api/auth.php"
+          },
+          "response": []
+        },
+        {
+          "name": "Current user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Returns the authenticated user', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const response = pm.response.json();",
+                  "  pm.expect(response.ok).to.eql(true);",
+                  "  pm.expect(response.data.user.userId).to.be.a('number');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseurl}}/api/auth.php?action=me"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Read-only CRM requests",
+      "item": [
+        {
+          "name": "CRM workspace",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Returns CRM workspace arrays', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const response = pm.response.json();",
+                  "  pm.expect(response.ok).to.eql(true);",
+                  "  pm.expect(response.data.leads).to.be.an('array');",
+                  "  pm.expect(response.data.deals).to.be.an('array');",
+                  "  pm.expect(response.data.activities).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseurl}}/api/auth.php?action=crm_workspace"
+          },
+          "response": []
+        },
+        {
+          "name": "Contacts",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Returns the contacts list', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const response = pm.response.json();",
+                  "  pm.expect(response.ok).to.eql(true);",
+                  "  pm.expect(response.data.customers).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseurl}}/api/auth.php?action=customer_list"
+          },
+          "response": []
+        },
+        {
+          "name": "Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Returns the product list', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const response = pm.response.json();",
+                  "  pm.expect(response.ok).to.eql(true);",
+                  "  pm.expect(response.data.products).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseurl}}/api/auth.php?action=product_list"
+          },
+          "response": []
+        },
+        {
+          "name": "Admin team overview",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Admin can read team overview', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const response = pm.response.json();",
+                  "  pm.expect(response.ok).to.eql(true);",
+                  "  pm.expect(response.data.teams).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseurl}}/api/auth.php?action=admin_team_overview"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Session cleanup",
+      "item": [
+        {
+          "name": "Logout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Logout succeeds', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().ok).to.eql(true);",
+                  "});",
+                  "pm.environment.unset('accessToken');",
+                  "pm.environment.unset('csrfToken');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"logout\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseurl}}/api/auth.php"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
